@@ -1,0 +1,75 @@
+<app-header titulo="Bebidas Frías"></app-header>
+
+<ion-content class="ion-padding">
+  <div class="admin-header">
+    <h1>Listado de Bebidas</h1>
+    <p>Administra los precios y disponibilidad</p>
+  </div>
+
+  <ion-list lines="inset" class="lista-productos">
+    <ion-item *ngFor="let p of productos">
+      <div slot="start" class="product-icon">
+        <ion-icon name="beer-outline"></ion-icon>
+      </div>
+      <ion-label>
+        <h2>{{ p.nombre }}</h2>
+        <h3 class="precio-texto">${{ p.precio }}</h3>
+        <ion-badge [color]="p.disponible ? 'success' : 'danger'">
+          {{ p.disponible ? 'En Stock' : 'Agotado' }}
+        </ion-badge>
+      </ion-label>
+      <ion-buttons slot="end">
+        <ion-button (click)="editar(p)">
+          <ion-icon name="pencil-outline" color="dark"></ion-icon>
+        </ion-button>
+        <ion-button (click)="eliminar(p)">
+          <ion-icon name="trash-outline" color="danger"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+    </ion-item>
+  </ion-list>
+
+  <ion-modal [isOpen]="isModalOpen" (didDismiss)="cerrarModal()">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>{{ editando ? 'Editar Bebida' : 'Nueva Bebida' }}</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="cerrarModal()">Cerrar</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="ion-padding">
+        <ion-list>
+          <ion-item class="input-formal">
+            <ion-label position="stacked">Nombre del Producto</ion-label>
+            <ion-input [(ngModel)]="nuevoProducto.nombre" placeholder="Ej: Coca Cola 350cc"></ion-input>
+          </ion-item>
+          
+          <ion-item class="input-formal">
+            <ion-label position="stacked">Precio ($)</ion-label>
+            <ion-input type="number" [(ngModel)]="nuevoProducto.precio" placeholder="1500"></ion-input>
+          </ion-item>
+
+          <ion-item class="input-formal" *ngIf="editando">
+            <ion-label>Disponible en Carta</ion-label>
+            <ion-toggle slot="end" [(ngModel)]="nuevoProducto.disponible"></ion-toggle>
+          </ion-item>
+        </ion-list>
+
+        <ion-button expand="block" (click)="guardarProducto()" class="btn-principal ion-margin-top">
+          {{ editando ? 'ACTUALIZAR CAMBIOS' : 'GUARDAR PRODUCTO' }}
+        </ion-button>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="abrirModal()" class="fab-azul">
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>
+
+<app-footer></app-footer>

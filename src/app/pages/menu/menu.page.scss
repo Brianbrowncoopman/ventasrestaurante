@@ -1,0 +1,32 @@
+.welcome-header {
+  margin-bottom: 20px;
+  h1 { font-size: 1.6rem; color: #000; font-weight: 800; }
+  p { color: #555; }
+}
+
+.menu-card {
+  margin: 8px;
+  /* El fondo de la card ya está definido como #edf4fb en variables.scss */
+  
+  .icon-container {
+    background: var(--identidad-app); /* Tu Azul Acero #878d93 */
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 10px auto;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    ion-icon {
+      font-size: 30px;
+      color: #000; /* Negro sólido para legibilidad */
+    }
+  }
+
+  ion-card-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #000;
+  }
+}

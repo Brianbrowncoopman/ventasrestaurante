@@ -1,0 +1,99 @@
+/* Estilos Generales de la Página */
+.welcome-header {
+  margin-bottom: 25px;
+  h1 { 
+    font-size: 1.8rem; 
+    color: #000; 
+    font-weight: 800; 
+    letter-spacing: -0.5px;
+  }
+  p { 
+    color: #333; 
+    font-weight: 500;
+  }
+}
+
+/* Estilo Base de las Cards de Mesas (Escala de Grises Formal) */
+.mesa-card {
+  --background: #ffffff; /* Fondo blanco para máximo contraste por defecto */
+  border: 3px solid var(--identidad-app); /* Borde Azul Acero Claro */
+  border-radius: 12px;
+  margin: 10px;
+  transition: 0.3s;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+
+  .mesa-numero {
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: #000; /* Negro sólido */
+    margin-bottom: 12px;
+  }
+
+  ion-icon {
+    font-size: 2.8rem;
+    color: var(--identidad-app); /* Icono Azul Acero */
+  }
+
+  .estado-label {
+    margin-top: 12px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #1a1a1a;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+}
+
+/* ========================================= */
+/* --- AJUSTE SOLICITADO: MESA OCUPADA --- */
+/* ========================================= */
+.mesa-card.ocupada {
+  /* Fondo: Un rojo rosado muy suave y formal (Soft Red) */
+  --background: #f7d5d7 !important;
+  
+  /* Borde: Rojo sólido oscuro para definir la card */
+  border-color: #d32f2f !important;
+  
+  /* Sombra: Un toque de rojo para el relieve */
+  box-shadow: 0 4px 12px rgba(211, 47, 47, 0.15) !important;
+
+  /* Textos e Iconos: Negro absoluto para máximo contraste */
+  .mesa-numero {
+    color: #000000 !important;
+  }
+
+  ion-icon {
+    color: #d32f2f !important; /* Icono en rojo oscuro */
+  }
+
+  .estado-label {
+    color: #d32f2f !important; /* Label en rojo oscuro */
+    font-weight: 800;
+  }
+}
+
+.mesa-card.disponible {
+    /* Fondo: Verde pastel suave para no cansar la vista */
+    --background: #d7f5d7 !important; 
+    
+    /* Borde: Verde sólido oscuro para definir la card */
+    border-color: #2e7d32 !important; 
+    border-width: 2px !important;
+
+    .mesa-numero {
+        color: #000000 !important; /* Negro sólido para lectura rápida */
+        font-weight: 900;
+    }
+
+    ion-icon {
+        /* Verde oscuro para que resalte sobre el fondo claro */
+        color: #2e7d32 !important; 
+    }
+
+    .estado-label {
+        /* Verde medio/oscuro para el texto del estado */
+        color: #2ea536 !important; 
+        font-weight: 800;
+        text-transform: uppercase;
+    }
+}

@@ -1,0 +1,22 @@
+<app-header></app-header>
+<ion-content class="ion-padding">
+  <div class="welcome-header ion-text-center">
+    <h1>Distribución de Salón</h1>
+    <p>Estado actual de las mesas</p>
+  </div>
+
+  <ion-grid>
+    <ion-row>
+      <ion-col size="6" size-sm="3" size-md="3" *ngFor="let mesa of listaMesas">
+        <ion-card class="mesa-card" [class.ocupada]="mesa.estado === 'ocupada'" [class.disponible]="mesa.estado === 'disponible'">
+          <ion-card-content class="ion-text-center">
+            <div class="mesa-numero">{{ mesa.id }}</div>
+            <ion-icon [name]="mesa.estado === 'ocupada' ? 'people' : 'restaurant-outline'"></ion-icon>
+            <div class="estado-label">{{ mesa.estado | uppercase }}</div>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>
+<app-footer></app-footer>

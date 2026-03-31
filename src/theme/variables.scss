@@ -1,2 +1,82 @@
-// For information on how to create your own theme, please refer to:
-// https://ionicframework.com/docs/theming/
+:root {
+  /* 1. CONFIGURACIÓN DE COLOR MAESTRA */
+  --identidad-app: #878d93;    /* Azul Acero Claro */
+  --texto-negro-solido: #000000; /* Negro absoluto para máxima legibilidad */
+  
+  /* 2. COLORES DE CUERPO (MODO CLARO) */
+  --ion-background-color: #c2c9cd; 
+  --ion-text-color: #000000;
+  
+  /* 3. ASIGNACIÓN DIRECTA A IONIC */
+  --ion-toolbar-background: var(--identidad-app);
+  --ion-toolbar-color: var(--texto-negro-solido);
+  
+  /* Forzamos el modo claro */
+  color-scheme: light !important;
+}
+
+/* --- ESTILOS PARA COMPONENTES --- */
+
+/* Obliga a Títulos y Textos en Toolbars (Header/Footer) a ser Negro Sólido */
+ion-toolbar {
+  --background: var(--identidad-app) !important;
+  --color: var(--texto-negro-solido) !important;
+  color: var(--texto-negro-solido) !important;
+  --border-style: none !important;
+
+  ion-title {
+    color: var(--texto-negro-solido) !important;
+    font-weight: 700;
+  }
+}
+
+/* Botón atrás e iconos en negro sólido */
+ion-back-button, ion-buttons, ion-menu-button, ion-icon {
+  --color: var(--texto-negro-solido) !important;
+  color: var(--texto-negro-solido) !important;
+}
+
+/* Footer: Específicamente para el texto que pusiste "BrianBrownCoopman" */
+ion-footer {
+  ion-note, span, p {
+    color: var(--texto-negro-solido) !important;
+    font-weight: 600;
+  }
+}
+
+/* Reset para evitar el fondo negro de Chrome */
+html, body, ion-app, ion-content {
+  --background: var(--ion-background-color) !important;
+  background-color: var(--ion-background-color) !important;
+}
+
+/* Cards Formales */
+ion-card {
+  --background: #edf4fb !important;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  border: 1px solid #3f3f3f;
+  margin: 16px;
+}
+
+ion-card-title {
+  color: #000000; /* Título de card en negro */
+  font-weight: 700;
+}
+
+
+ion-app, 
+.ion-page, 
+ion-content,
+.background-layer,
+main {
+  background: var(--ion-background-color) !important;
+  --background: var(--ion-background-color) !important;
+  background-color: var(--ion-background-color) !important;
+  color: var(--texto-negro-solido) !important;
+}
+
+/* Forzar que los inputs y textos no se vuelvan blancos/grisáceos */
+input, textarea, select, span, p, div {
+  color: var(--texto-negro-solido) !important;
+}

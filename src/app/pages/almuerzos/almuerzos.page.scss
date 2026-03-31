@@ -1,0 +1,60 @@
+.admin-header {
+  margin-bottom: 20px;
+  h1 { font-size: 1.6rem; font-weight: 800; color: #000; }
+  p { color: #555; margin-top: 0; }
+}
+
+.lista-productos {
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #d1d9e6;
+
+  ion-item {
+    --min-height: 90px;
+
+    .product-icon {
+      background: var(--identidad-app);
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 15px;
+      
+      ion-icon { color: #000; font-size: 20px; }
+    }
+
+    h2 { font-weight: 700; color: #000; font-size: 1.1rem; }
+    
+    .precio-texto {
+      color: #2e7d32; /* Verde oscuro para precio */
+      font-weight: 800;
+      margin: 4px 0;
+    }
+  }
+}
+
+.fab-azul {
+  --background: var(--identidad-app);
+  --color: #000;
+}
+
+.input-formal {
+  margin-top: 10px;
+  --background: #f9f9f9;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  
+  ion-label {
+    color: #000 !important;
+    font-weight: 700;
+  }
+}
+
+.btn-principal {
+  --background: var(--identidad-app);
+  --color: #000;
+  font-weight: 800;
+  height: 50px;
+}

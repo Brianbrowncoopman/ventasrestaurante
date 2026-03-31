@@ -1,0 +1,48 @@
+/* Input con estilo formal */
+.input-formal {
+  --background: transparent;
+  border-bottom: 1px solid #d1d9e6;
+  margin-bottom: 5px;
+  
+  ion-label {
+    color: #000;
+    font-weight: 700;
+  }
+  
+  ion-input, ion-select {
+    --color: #000;
+    font-weight: 600;
+  }
+}
+
+.titulo-seccion {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #000;
+  margin-bottom: 10px;
+}
+
+/* Cards de Familias (Botones grandes para dedos) */
+.familia-card {
+  --background: #edf4fb; /* Tu fondo de card */
+  border: 2px solid var(--identidad-app);
+  border-radius: 12px;
+  margin: 5px;
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  ion-icon {
+    font-size: 2rem;
+    color: var(--identidad-app);
+    margin-bottom: 8px;
+  }
+
+  .familia-nombre {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #000;
+    line-height: 1;
+  }
+}

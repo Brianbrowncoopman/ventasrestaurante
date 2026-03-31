@@ -1,0 +1,47 @@
+<app-header titulo="Nueva Comanda"></app-header>
+
+<ion-content class="ion-padding">
+  <ion-card class="admin-border">
+    <ion-card-content>
+      <ion-list lines="none">
+        <ion-item class="input-formal">
+          <ion-label>Garzón:</ion-label>
+          <ion-select [(ngModel)]="garzonSeleccionado" placeholder="Seleccionar" interface="popover">
+            <ion-select-option *ngFor="let g of garzones" [value]="g">{{ g }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-item class="input-formal">
+          <ion-label>N° Clientes:</ion-label>
+          <ion-input 
+            type="number" 
+            [(ngModel)]="numClientes" 
+            (ionChange)="validarClientes()"
+            min="1"
+            class="ion-text-end" 
+            slot="end" 
+            style="max-width: 80px;"></ion-input>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-list-header>
+    <ion-label class="titulo-seccion">Categorías de Productos</ion-label>
+  </ion-list-header>
+
+  <ion-grid>
+    <ion-row>
+      <ion-col size="6" size-md="4" *ngFor="let f of familias">
+        <ion-card (click)="seleccionarFamilia(f.nombre)" button class="familia-card">
+          <ion-card-content class="ion-text-center">
+            <ion-icon [name]="f.icono"></ion-icon>
+            <div class="familia-nombre">{{ f.nombre }}</div>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>
+
+<app-footer></app-footer>

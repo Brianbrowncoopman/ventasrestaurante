@@ -1,0 +1,25 @@
+<app-header titulo="Maestro de Menú"></app-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="welcome-header ion-text-center">
+    <h1>Familias de Productos</h1>
+    <p>Seleccione una categoría para gestionar platos y precios</p>
+  </div>
+
+  <ion-grid>
+    <ion-row>
+      <ion-col size="6" size-md="4" *ngFor="let f of familias">
+        <ion-card (click)="irAFamilia(f.ruta)" button class="menu-card admin-border">
+          <ion-card-content class="ion-text-center">
+            <div class="icon-container">
+              <ion-icon [name]="f.icono"></ion-icon>
+            </div>
+            <ion-card-title>{{ f.nombre }}</ion-card-title>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>
+
+<app-footer></app-footer>
