@@ -42,7 +42,7 @@ export class HappyPage implements OnInit {
   
     ngOnInit() {
       // Escuchamos la rama de bebidas calientes
-      this.db.obtenerProductos('happy').subscribe((res: any[]) => {
+      this.db.obtenerProductos('happyhour').subscribe((res: any[]) => {
         this.productos = res;
       });
     }
@@ -58,9 +58,9 @@ export class HappyPage implements OnInit {
     async guardarProducto() {
       if (this.nuevoProducto.nombre && this.nuevoProducto.precio > 0) {
         if (this.editando && this.productoIdActual) {
-          await this.db.actualizarProducto('happy', this.productoIdActual, this.nuevoProducto);
+          await this.db.actualizarProducto('happyhour', this.productoIdActual, this.nuevoProducto);
         } else {
-          await this.db.agregarProducto('happy', this.nuevoProducto);
+          await this.db.agregarProducto('happyhour', this.nuevoProducto);
         }
         this.cerrarModal();
       }
@@ -69,7 +69,7 @@ export class HappyPage implements OnInit {
     async actualizarPrecioRapido(prod: any) {
       prod.editandoPrecio = false;
       if (prod.precio > 0) {
-        await this.db.actualizarProducto('happy', prod.id, { precio: prod.precio });
+        await this.db.actualizarProducto('happyhour', prod.id, { precio: prod.precio });
       }
     }
   

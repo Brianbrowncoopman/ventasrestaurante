@@ -46,3 +46,34 @@
     line-height: 1;
   }
 }
+
+.familia-activa {
+  border: 2px solid var(--ion-color-primary);
+  background: #f4f4f4;
+}
+
+.producto-venda-card {
+  margin: 4px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  
+  .nombre-p { font-weight: bold; font-size: 0.9rem; color: #333; height: 35px; }
+  .precio-p { color: var(--ion-color-success); font-weight: 800; font-size: 1rem; }
+}
+
+.total-caja {
+  background: #f9f9f9;
+  border-radius: 15px;
+  margin-top: 20px;
+  border-top: 2px solid #ddd;
+  
+  .total-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.4rem;
+    font-weight: 900;
+    margin-bottom: 10px;
+    .monto { color: var(--ion-color-success); }
+  }
+}

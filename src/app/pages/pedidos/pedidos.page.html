@@ -32,8 +32,10 @@
 
   <ion-grid>
     <ion-row>
-      <ion-col size="6" size-md="4" *ngFor="let f of familias">
-        <ion-card (click)="seleccionarFamilia(f.nombre)" button class="familia-card">
+      <ion-col size="4" *ngFor="let f of familias">
+        <ion-card (click)="seleccionarFamilia(f.id)" button 
+                  [class.familia-activa]="familiaSeleccionada === f.id" 
+                  class="familia-card">
           <ion-card-content class="ion-text-center">
             <ion-icon [name]="f.icono"></ion-icon>
             <div class="familia-nombre">{{ f.nombre }}</div>
@@ -42,6 +44,56 @@
       </ion-col>
     </ion-row>
   </ion-grid>
+
+  <div *ngIf="productosAMostrar.length > 0">
+    <ion-list-header>
+      <ion-label class="titulo-seccion">Seleccionar para la mesa</ion-label>
+    </ion-list-header>
+    
+    <ion-grid>
+      <ion-row>
+        <ion-col size="6" *ngFor="let p of productosAMostrar">
+          <ion-card (click)="agregarAComanda(p)" button class="producto-venda-card">
+            <ion-card-content class="ion-text-center">
+              <div class="nombre-p">{{ p.nombre }}</div>
+              <div class="precio-p">${{ p.precio }}</div>
+              <ion-icon name="add-circle-outline" color="success"></ion-icon>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <div *ngIf="comandaActual.length > 0" class="resumen-comanda">
+    <ion-list-header>
+      <ion-label class="titulo-seccion">Resumen del Pedido</ion-label>
+    </ion-list-header>
+    
+    <ion-list lines="inset">
+      <ion-item *ngFor="let item of comandaActual; let i = index">
+        <ion-label>
+          <h2>{{ item.nombre }}</h2>
+          <p>${{ item.precio }}</p>
+        </ion-label>
+        <ion-button slot="end" fill="clear" color="danger" (click)="quitarDeComanda(i)">
+          <ion-icon name="trash-outline"></ion-icon>
+        </ion-button>
+      </ion-item>
+    </ion-list>
+
+    <div class="total-caja ion-padding">
+      <div class="total-line">
+        <span>TOTAL:</span>
+        <span class="monto">${{ totalComanda }}</span>
+      </div>
+      <ion-button expand="block" color="success" (click)="enviarPedido()">
+        <ion-icon name="send-outline" slot="start"></ion-icon>
+        ENVIAR A COCINA
+      </ion-button>
+    </div>
+  </div>
+
 </ion-content>
 
 <app-footer></app-footer>
