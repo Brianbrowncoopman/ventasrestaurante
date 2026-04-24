@@ -49,10 +49,11 @@
 /* ========================================= */
 .mesa-card.ocupada {
   /* Fondo: Un rojo rosado muy suave y formal (Soft Red) */
-  --background: #f7d5d7 !important;
+  --background: hwb(356 57% 7%) !important;
   
   /* Borde: Rojo sólido oscuro para definir la card */
-  border-color: #d32f2f !important;
+  border-color: #1e1b1b !important;
+  border-width: 2px !important;
   
   /* Sombra: Un toque de rojo para el relieve */
   box-shadow: 0 4px 12px rgba(211, 47, 47, 0.15) !important;
@@ -63,21 +64,21 @@
   }
 
   ion-icon {
-    color: #d32f2f !important; /* Icono en rojo oscuro */
+    color: #151414 !important; /* Icono en rojo oscuro */
   }
 
   .estado-label {
-    color: #d32f2f !important; /* Label en rojo oscuro */
+    color: #201e1e !important; /* Label en rojo oscuro */
     font-weight: 800;
   }
 }
 
 .mesa-card.disponible {
     /* Fondo: Verde pastel suave para no cansar la vista */
-    --background: #d7f5d7 !important; 
+    --background: #89e6a9 !important; 
     
     /* Borde: Verde sólido oscuro para definir la card */
-    border-color: #2e7d32 !important; 
+    border-color: #2a2b2a !important; 
     border-width: 2px !important;
 
     .mesa-numero {
@@ -87,12 +88,12 @@
 
     ion-icon {
         /* Verde oscuro para que resalte sobre el fondo claro */
-        color: #2e7d32 !important; 
+        color: #2c2e2c !important; 
     }
 
     .estado-label {
         /* Verde medio/oscuro para el texto del estado */
-        color: #2ea536 !important; 
+        color: #1a1b1a !important; 
         font-weight: 800;
         text-transform: uppercase;
     }

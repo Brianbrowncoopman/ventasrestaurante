@@ -44,7 +44,7 @@ export class MesasPage implements OnInit {
 
   inicializarSalón() {
     this.listaMesas = [];
-    for (let i = 1; i <= 20; i++) {
+    for (let i = 1; i <= 24; i++) {
       this.listaMesas.push({
         id: `Mesa ${i}`,
         estado: 'disponible',
